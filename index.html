@@ -1,83 +1,225 @@
 <!DOCTYPE html>
-<html lang="ca" data-theme="day">
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#C8102E" />
-  <meta name="description" content="Guaita31T — Triangulació col·laborativa de columnes de fum en ETRS89 UTM 31T." />
-  <title>Guaita31T · Triangulació Forestal ETRS89 UTM 31T</title>
-
-  <link rel="manifest" href="./manifest.json" />
-  <link rel="icon" type="image/svg+xml" href="./assets/icons/icon-192.svg" />
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
-  <link rel="stylesheet" href="./css/tokens.css" />
-  <link rel="stylesheet" href="./css/layout.css" />
-  <link rel="stylesheet" href="./css/components.css" />
-  <link rel="stylesheet" href="./css/hud.css" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>hue2lox — Connect Philips Hue Lights and Scenes to Loxone</title>
+<meta name="description" content="hue2lox connects Philips Hue lights and scenes to your Loxone Miniserver. Includes a local web interface and a guided Docker installation for Windows, Raspberry Pi and more.">
+<meta name="keywords" content="docker-image, home-automation, home-automation-tools, loxone, loxone-config, loxone-miniserver, philips-hue, philips-hue-api, philips-hue-app, philips-hue-bridge, raspberry-pi">
+<meta name="author" content="hue2lox">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://github.com/Sachindurana17/hue2lox">
+<meta property="og:type" content="website">
+<meta property="og:title" content="hue2lox — Connect Philips Hue Lights and Scenes to Loxone">
+<meta property="og:description" content="Connect Philips Hue lights and scenes to Loxone with a local web interface and guided Docker installation.">
+<meta property="og:url" content="https://github.com/Sachindurana17/hue2lox">
+<meta property="og:site_name" content="hue2lox">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="hue2lox — Connect Philips Hue Lights and Scenes to Loxone">
+<meta name="twitter:description" content="Connect Philips Hue lights and scenes to Loxone with a local web interface and guided Docker installation.">
+<meta name="theme-color" content="#1e7f5c">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "hue2lox",
+  "applicationCategory": "Home Automation Software",
+  "operatingSystem": "Windows, Linux, Raspberry Pi",
+  "description": "Connect Philips Hue lights and scenes to Loxone — with a local web interface and guided Docker installation.",
+  "url": "https://github.com/Sachindurana17/hue2lox",
+  "downloadUrl": "https://github.com/Sachindurana17/hue2lox",
+  "keywords": "docker-image, loxone, loxone-miniserver, philips-hue, philips-hue-bridge, home-automation, raspberry-pi",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
 </head>
-<body>
-  <header class="topbar" role="banner">
-    <div class="brand">
-      <span class="brand-badge" aria-hidden="true">31T</span>
-      <div>
-        <h1 class="brand-title">Guaita31T</h1>
-        <p class="brand-sub">ETRS89 UTM 31T · Prevenció d'Incendis</p>
-      </div>
-    </div>
+<body style="margin:0;padding:0;background:#f4f7fb;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#22303f;line-height:1.75;-webkit-font-smoothing:antialiased;">
 
-    <nav class="role-tabs" aria-label="Selector de rol operatiu">
-      <button class="role-tab active" data-role="coord">Coordinació</button>
-      <button class="role-tab" data-role="field">Vigilant / PVI</button>
-      <button class="role-tab" data-role="citizen">Ciutadà</button>
-    </nav>
+<div style="max-width:940px;margin:0 auto;padding:clamp(24px,5vw,56px) clamp(16px,4vw,32px);">
 
-    <div class="topbar-actions">
-      <span id="net-status" class="pill pill-online">En línia</span>
-      <span id="outbox-badge" class="pill pill-warn hidden" title="Visuals pendents de sincronitzar">0 cua</span>
-      <label class="decl-control" title="Declinació magnètica local (Est +)">
-        <span>δ</span>
-        <input id="declination-input" type="number" step="0.1" min="-15" max="15" value="1.9" aria-label="Declinació magnètica en graus" />
-        <span>°</span>
-      </label>
-      <button id="auth-btn" class="btn btn-ghost" title="Mode de sincronització / Accés professional">Simulador DIBA</button>
-      <button id="theme-toggle" class="btn btn-ghost" title="Canviar Mode Dia / Mode Nit">Mode Nit</button>
-    </div>
+  <header style="margin-bottom:clamp(20px,3vw,32px);">
+    <h1 style="font-size:clamp(1.75rem,5vw,2.6rem);line-height:1.25;letter-spacing:-0.02em;margin:0 0 14px 0;color:#12212e;font-weight:800;">
+      🔌 hue2lox — Connect Hue Lights to Loxone Easily
+    </h1>
+    <p style="font-size:clamp(1rem,2.2vw,1.15rem);margin:0 0 26px 0;color:#42556b;max-width:760px;">
+      hue2lox links your Philips Hue lights and scenes to a Loxone Miniserver. It runs quietly on your own computer or a Raspberry Pi, gives you a friendly local web page for setup, and guides you through the Docker installation step by step — no programming knowledge required.
+    </p>
+    <p style="margin:0 0 22px 0;">
+      <a href="https://github.com/Sachindurana17/hue2lox" style="display:inline-block;background:linear-gradient(135deg,#1e7f5c 0%,#2fbf9b 100%);color:#ffffff;text-decoration:none;font-weight:700;font-size:clamp(1rem,2.4vw,1.1rem);padding:16px 34px;border-radius:14px;box-shadow:0 8px 22px rgba(30,127,92,0.32);letter-spacing:0.01em;">
+        ⬇️ Download hue2lox
+      </a>
+    </p>
+    <p style="margin:0;font-size:0.92rem;color:#6b7d90;">
+      Visit this link to download the application.
+    </p>
   </header>
 
-  <main id="app-main" class="app-main">
-    <section id="view-coord" class="view-panel active" aria-label="Tauler de Coordinació"></section>
-    <section id="view-field" class="view-panel" aria-label="Interfície Vigilant i Guaita"></section>
-    <section id="view-citizen" class="view-panel" aria-label="Avís Ciutadà"></section>
-  </main>
+  <section style="background:#ffffff;border:1px solid #e5ecf4;border-radius:16px;box-shadow:0 3px 14px rgba(16,42,67,0.06);padding:clamp(20px,3.5vw,32px);margin-bottom:clamp(18px,3vw,26px);">
+    <h2 style="font-size:clamp(1.3rem,3.2vw,1.6rem);margin:0 0 14px 0;color:#12212e;letter-spacing:-0.01em;">💡 What hue2lox Does</h2>
+    <p style="margin:0 0 14px 0;">
+      Philips Hue makes beautiful lights. Loxone makes a powerful smart home controller. The problem is that the two systems speak different languages and normally do not see each other. hue2lox bridges that gap.
+    </p>
+    <p style="margin:0 0 14px 0;">
+      Once hue2lox is running, your Loxone Miniserver can switch Hue lamps on and off, dim them, change colours and trigger complete Hue scenes — all from the Loxone app you already use every day. Everything happens inside your own network, so your lighting keeps working even when the internet is down.
+    </p>
+    <p style="margin:0;">
+      You do not need to edit configuration files or write scripts. hue2lox opens a local web page in your browser, listens for your Hue Bridge, and lets you pick the lights and scenes you want to share with Loxone using simple buttons and lists.
+    </p>
+  </section>
 
-  <div id="hud-modal" class="hud-overlay hidden" role="dialog" aria-modal="true" aria-label="Visor tàctic de càmera i brúixola">
-    <video id="hud-video" autoplay playsinline muted></video>
-    <canvas id="hud-canvas" class="hidden"></canvas>
-    <div id="hud-reticle" class="hud-reticle" aria-hidden="true">
-      <div class="hud-cross-h"></div>
-      <div class="hud-cross-v"></div>
-      <div class="hud-ring"></div>
-    </div>
-    <div class="hud-telemetry">
-      <div class="hud-azimuth"><span id="hud-mag">---</span>° MAG · <strong id="hud-grid">---</strong>° UTM</div>
-      <div id="hud-utm" class="hud-utm">Esperant senyal GPS...</div>
-      <div class="hud-badges">
-        <span id="hud-sensor-badge" class="hud-badge">SENSOR 3D</span>
-        <span id="hud-lock-badge" class="hud-badge hud-badge-lock hidden">🔒 RUMB CONGELAT</span>
-      </div>
-      <div id="hud-mag-warn" class="hud-warn hidden">⚠️ Interferència magnètica detectada — allunya't del vehicle o calibra en 8</div>
-    </div>
-    <div class="hud-controls">
-      <button id="hud-close" class="btn btn-secondary">Cancel·lar</button>
-      <button id="hud-lock" class="btn btn-amber">🔒 Congelar 1,5 s</button>
-      <button id="hud-capture" class="btn btn-primary">Capturar Foto</button>
-    </div>
-  </div>
+  <section style="background:#ffffff;border:1px solid #e5ecf4;border-radius:16px;box-shadow:0 3px 14px rgba(16,42,67,0.06);padding:clamp(20px,3.5vw,32px);margin-bottom:clamp(18px,3vw,26px);">
+    <h2 style="font-size:clamp(1.3rem,3.2vw,1.6rem);margin:0 0 14px 0;color:#12212e;letter-spacing:-0.01em;">✨ Key Features</h2>
+    <ul style="margin:0;padding-left:22px;">
+      <li style="margin-bottom:10px;"><strong>Guided Docker installation</strong> — the setup walks you through each screen so the technical part is handled for you.</li>
+      <li style="margin-bottom:10px;"><strong>Local web interface</strong> — configure everything from a normal browser on your PC, tablet or phone.</li>
+      <li style="margin-bottom:10px;"><strong>Lights and scenes</strong> — expose individual lamps as well as complete Hue scenes to your Loxone Miniserver.</li>
+      <li style="margin-bottom:10px;"><strong>Runs on many devices</strong> — a Windows computer, a small home server, or a Raspberry Pi sitting in a cupboard.</li>
+      <li style="margin-bottom:10px;"><strong>Works fully offline</strong> — all communication stays inside your own home network.</li>
+      <li style="margin-bottom:10px;"><strong>Easy Loxone configuration</strong> — clear values you can drop straight into your Loxone Config project.</li>
+      <li style="margin-bottom:0;"><strong>No coding required</strong> — designed for people who just want their lights to work.</li>
+    </ul>
+  </section>
 
-  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+  <section style="background:#ffffff;border:1px solid #e5ecf4;border-radius:16px;box-shadow:0 3px 14px rgba(16,42,67,0.06);padding:clamp(20px,3.5vw,32px);margin-bottom:clamp(18px,3vw,26px);">
+    <h2 style="font-size:clamp(1.3rem,3.2vw,1.6rem);margin:0 0 14px 0;color:#12212e;letter-spacing:-0.01em;">📋 What You Need Before You Start</h2>
+    <ul style="margin:0;padding-left:22px;">
+      <li style="margin-bottom:10px;">A Windows 10 or Windows 11 computer with at least 4 GB of memory and 2 GB of free disk space.</li>
+      <li style="margin-bottom:10px;">A Philips Hue Bridge on the same home network as that computer, with at least one light paired to it.</li>
+      <li style="margin-bottom:10px;">A Loxone Miniserver that is already reachable in your Loxone app.</li>
+      <li style="margin-bottom:10px;">A modern web browser such as Chrome, Edge or Firefox.</li>
+      <li style="margin-bottom:0;">Docker Desktop for Windows. If you do not have it yet, the setup guide explains where to get it and how to install it — the default options are fine.</li>
+    </ul>
+  </section>
 
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script type="module" src="./js/app.js"></script>
+  <section style="background:#ffffff;border:1px solid #e5ecf4;border-radius:16px;box-shadow:0 3px 14px rgba(16,42,67,0.06);padding:clamp(20px,3.5vw,32px);margin-bottom:clamp(18px,3vw,26px);">
+    <h2 style="font-size:clamp(1.3rem,3.2vw,1.6rem);margin:0 0 14px 0;color:#12212e;letter-spacing:-0.01em;">⬇️ Download hue2lox</h2>
+    <p style="margin:0 0 18px 0;">
+      All files for hue2lox live on the official project page. Visit this link to download the application:
+    </p>
+    <p style="margin:0 0 18px 0;">
+      <a href="https://github.com/Sachindurana17/hue2lox" style="display:inline-block;background:linear-gradient(135deg,#1e7f5c 0%,#2fbf9b 100%);color:#ffffff;text-decoration:none;font-weight:700;font-size:1rem;padding:15px 30px;border-radius:14px;box-shadow:0 8px 22px rgba(30,127,92,0.28);">
+        ⬇️ Open the hue2lox download page
+      </a>
+    </p>
+    <p style="margin:0;color:#42556b;">
+      Save the files somewhere easy to find, such as your Downloads folder, so you can point the setup to them in the next section.
+    </p>
+  </section>
+
+  <section style="background:#ffffff;border:1px solid #e5ecf4;border-radius:16px;box-shadow:0 3px 14px rgba(16,42,67,0.06);padding:clamp(20px,3.5vw,32px);margin-bottom:clamp(18px,3vw,26px);">
+    <h2 style="font-size:clamp(1.3rem,3.2vw,1.6rem);margin:0 0 14px 0;color:#12212e;letter-spacing:-0.01em;">🖥️ Setting It Up on Windows</h2>
+    <p style="margin:0 0 18px 0;">
+      Follow these steps in order and take your time. Nothing here can break your existing lighting setup.
+    </p>
+
+    <ol style="margin:0;padding-left:22px;">
+      <li style="margin-bottom:18px;">
+        <strong>Download the files.</strong> Use the button above, then keep the downloaded files together in one folder.
+      </li>
+      <li style="margin-bottom:18px;">
+        <strong>Install Docker Desktop.</strong> If it is not on your computer yet, download the Windows installer from the official Docker website, run it, and accept the recommended options. When it asks to restart, let it restart. After the restart, open Docker Desktop once and wait until it shows that it is running.
+      </li>
+      <li style="margin-bottom:18px;">
+        <strong>Start hue2lox.</strong> Follow the guided Docker installation described on the project page. It creates the hue2lox container for you, so there is no need to type commands by hand.
+      </li>
+      <li style="margin-bottom:18px;">
+        <strong>Open the local web interface.</strong> When the container is running, open your browser and go to the local address shown in the setup guide. The hue2lox start page appears in your browser.
+      </li>
+      <li style="margin-bottom:18px;">
+        <strong>Connect your Hue Bridge.</strong> hue2lox searches your network for the bridge. When it finds it, press the round link button on top of the Hue Bridge, then confirm in the web page. The two are now paired.
+      </li>
+      <li style="margin-bottom:18px;">
+        <strong>Pick your lights and scenes.</strong> Tick the lamps and the Hue scenes you want Loxone to control. Give them names you will recognise later, such as "Kitchen Ceiling" or "Movie Night".
+      </li>
+      <li style="margin-bottom:0;">
+        <strong>Connect Loxone.</strong> The web interface shows the address and values your Loxone Miniserver needs. Add them in Loxone Config and save. Your Hue lights now appear in the Loxone app.
+      </li>
+    </ol>
+  </section>
+
+  <section style="background:#ffffff;border:1px solid #e5ecf4;border-radius:16px;box-shadow:0 3px 14px rgba(16,42,67,0.06);padding:clamp(20px,3.5vw,32px);margin-bottom:clamp(18px,3vw,26px);">
+    <h2 style="font-size:clamp(1.3rem,3.2vw,1.6rem);margin:0 0 14px 0;color:#12212e;letter-spacing:-0.01em;">🔗 Linking hue2lox with Loxone</h2>
+    <p style="margin:0 0 14px 0;">
+      In Loxone Config, hue2lox behaves like any other local device. You add it once, then drag the lights and scenes you chose into your rooms and programs. From that moment on, a Hue lamp can be part of a Loxone lighting scene, a morning routine, an absence simulation or a button on your wall switch.
+    </p>
+    <p style="margin:0 0 14px 0;">
+      Because everything runs locally, response times stay short — usually well under a second between tapping a button in the Loxone app and the light changing.
+    </p>
+    <p style="margin:0;">
+      If you later add a new Hue lamp, simply return to the hue2lox web page, select it, and refresh the connection in Loxone. No restart of your whole smart home is needed.
+    </p>
+  </section>
+
+  <section style="background:#ffffff;border:1px solid #e5ecf4;border-radius:16px;box-shadow:0 3px 14px rgba(16,42,67,0.06);padding:clamp(20px,3.5vw,32px);margin-bottom:clamp(18px,3vw,26px);">
+    <h2 style="font-size:clamp(1.3rem,3.2vw,1.6rem);margin:0 0 14px 0;color:#12212e;letter-spacing:-0.01em;">🛠️ Troubleshooting Common Issues</h2>
+    <ul style="margin:0;padding-left:22px;">
+      <li style="margin-bottom:14px;">
+        <strong>The web page does not open.</strong> Docker Desktop is probably not running yet. Open it from the Start menu, wait for it to finish starting, then reload the page in your browser.
+      </li>
+      <li style="margin-bottom:14px;">
+        <strong>The Hue Bridge is not found.</strong> Make sure the computer and the bridge are connected to the same home network. Wired and Wi-Fi devices on the same router normally work fine together.
+      </li>
+      <li style="margin-bottom:14px;">
+        <strong>Pairing fails.</strong> The link button on the Hue Bridge only stays active for a short time. Press it again and confirm in the web page within about 30 seconds.
+      </li>
+      <li style="margin-bottom:14px;">
+        <strong>Loxone shows no lights.</strong> Double-check that the address shown in the hue2lox web page matches the one entered in Loxone Config, and that both devices are on the same network.
+      </li>
+      <li style="margin-bottom:0;">
+        <strong>Something changed after a Windows update.</strong> Start Docker Desktop, wait until it reports it is running, and the hue2lox container normally starts again on its own.
+      </li>
+    </ul>
+  </section>
+
+  <section style="background:#ffffff;border:1px solid #e5ecf4;border-radius:16px;box-shadow:0 3px 14px rgba(16,42,67,0.06);padding:clamp(20px,3.5vw,32px);margin-bottom:clamp(18px,3vw,26px);">
+    <h2 style="font-size:clamp(1.3rem,3.2vw,1.6rem);margin:0 0 16px 0;color:#12212e;letter-spacing:-0.01em;">❓ Frequently Asked Questions</h2>
+
+    <h3 style="font-size:1.05rem;margin:0 0 6px 0;color:#1e7f5c;">Do I need to be a programmer?</h3>
+    <p style="margin:0 0 18px 0;">No. The whole point of hue2lox is that a normal household can set it up. You click through the guided Docker installation and then use a web page.</p>
+
+    <h3 style="font-size:1.05rem;margin:0 0 6px 0;color:#1e7f5c;">Does it work without the internet?</h3>
+    <p style="margin:0 0 18px 0;">Yes. Once installed, hue2lox talks directly to your Hue Bridge and your Loxone Miniserver inside your own network. An internet connection is only needed to download the software and Docker.</p>
+
+    <h3 style="font-size:1.05rem;margin:0 0 6px 0;color:#1e7f5c;">Can I run it on a Raspberry Pi instead?</h3>
+    <p style="margin:0 0 18px 0;">Yes. A Raspberry Pi is a popular choice because it can stay switched on all day while using very little power. The Docker steps are the same; only the device you install Docker on changes.</p>
+
+    <h3 style="font-size:1.05rem;margin:0 0 6px 0;color:#1e7f5c;">Will my existing Hue app still work?</h3>
+    <p style="margin:0 0 18px 0;">Completely. hue2lox does not replace the Hue app and does not change your bridge settings. It simply adds a second way to control the same lights.</p>
+
+    <h3 style="font-size:1.05rem;margin:0 0 6px 0;color:#1e7f5c;">What happens if I move house?</h3>
+    <p style="margin:0;">Your settings stay on your computer. After the move, reconnect the bridge in the hue2lox web page and check the address in Loxone Config. Everything else is kept.</p>
+  </section>
+
+  <section style="background:#ffffff;border:1px solid #e5ecf4;border-radius:16px;box-shadow:0 3px 14px rgba(16,42,67,0.06);padding:clamp(20px,3.5vw,32px);margin-bottom:clamp(18px,3vw,26px);">
+    <h2 style="font-size:clamp(1.3rem,3.2vw,1.6rem);margin:0 0 14px 0;color:#12212e;letter-spacing:-0.01em;">🔐 Privacy and Local Operation</h2>
+    <p style="margin:0 0 14px 0;">
+      hue2lox has no cloud account and no subscription. Your light commands do not leave your home. The only external services involved are the Docker download during installation and the project page itself.
+    </p>
+    <p style="margin:0;">
+      Because the web interface runs locally, it is reachable only from devices on your own network. It is not published to the internet, which keeps your lighting controls private.
+    </p>
+  </section>
+
+  <section style="background:#ffffff;border:1px solid #e5ecf4;border-radius:16px;box-shadow:0 3px 14px rgba(16,42,67,0.06);padding:clamp(20px,3.5vw,32px);">
+    <h2 style="font-size:clamp(1.3rem,3.2vw,1.6rem);margin:0 0 14px 0;color:#12212e;letter-spacing:-0.01em;">💬 Getting Help</h2>
+    <p style="margin:0 0 14px 0;">
+      If you get stuck, open the project page and use the Issues section to describe what happened. Mention your Windows version, whether Docker Desktop was running, and which step of the setup you reached. Screenshots of the error help a lot.
+    </p>
+    <p style="margin:0 0 20px 0;">
+      Before posting, it is worth working through the troubleshooting list above once more — most setup problems come down to Docker not running or the Hue Bridge sitting on a different network.
+    </p>
+    <p style="margin:0;">
+      <a href="https://github.com/Sachindurana17/hue2lox" style="display:inline-block;background:linear-gradient(135deg,#1e7f5c 0%,#2fbf9b 100%);color:#ffffff;text-decoration:none;font-weight:700;font-size:1rem;padding:15px 30px;border-radius:14px;box-shadow:0 8px 22px rgba(30,127,92,0.28);">
+        ⬇️ Visit this link to download the application
+      </a>
+    </p>
+  </section>
+
+</div>
+
 </body>
 </html>
